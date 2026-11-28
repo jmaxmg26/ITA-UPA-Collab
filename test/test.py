@@ -59,11 +59,9 @@ async def test_morse_y_display(dut):
             seg = valor & 0x7F
             leds = int(dut.uio_out.value) & 0b11
 
-            esperado_leds = 0b01 if idx in range(24) else 0b10
-
             assert morse == int(MORSE[idx]), f"Morse mal en idx={idx}"
             assert seg == SEG[letra(idx)], f"Letra mal en idx={idx}"
-            assert leds == esperado_leds, f"LEDs mal en idx={idx}"
+            assert leds == (0b01 if idx < 24 else 0b10), f"LEDs mal en idx={idx}"
 
             # Avanzar una unidad (4 ciclos de reloj)
             for _ in range(4):
